@@ -24,11 +24,14 @@ enum class Authority {
 struct Player {
     std::string name;
     Circle sprite;
-    int vel;
     Authority auth;
 
-    Player(std::string n, Circle c, int v) : name(n), sprite(c), vel(v) {}
-    Player(std::string n, Circle c, int v, Authority a) : name(n), sprite(c), vel(v), auth(a) {}
+    Vector2 vel;
+    Vector2 a;
+
+    Player(std::string n, Circle c) : name(n), sprite(c), vel(Vector2(0,0)), a(Vector2(0,0)), auth(Authority::MY) {}
+    Player(std::string n, Circle c, Vector2 v, Vector2 ac) : name(n), sprite(c), vel(v), a(ac), auth(Authority::MY) {}
+    Player(std::string n, Circle c, Vector2 v, Vector2 ac, Authority au) : name(n), sprite(c), vel(v), a(ac), auth(au) {}
 };
 
 #endif

@@ -20,4 +20,6 @@ std::vector<Player>* getHumans();
 void SystemPlotHumans();
 void SystemMovimentHumans();
 
+void SystemImGUICheck();
+
 #endif

@@ -21,36 +21,40 @@ int main(int argc, char **argv) {
     rlImGuiSetup(true);
     SetTargetFPS(60);
 
-    // Camera2D camera = { 0 };
-    // camera.offset = { W / 2.0f, H / 2.0f };
-    // camera.zoom = 1.0f;
+    Camera2D camera = { 0 };
+    camera.offset = { W / 2.0f, H / 2.0f };
+    camera.zoom = 1.0f;
 
     MakeTown(
         Circle(Vector2(400, 280), 25),
         "The Moon"
     );
-    MakeHuman(
-        "Player",
-        Circle(Vector2(400,280), 20),
-        5,
-        Authority::MY
-    );
+    // MakeHuman(
+    //     "Player",
+    //     Circle(Vector2(400,280), 20),
+    //     5,
+    //     Authority::MY
+    // );
+
 
     while (!WindowShouldClose()) {
+        // Systems
+        SystemMovimentPlayer();
+        camera.target = getPlayer()->sprite.pos;
+        
         BeginDrawing();
-        // BeginMode2D(camera);
-
+        BeginMode2D(camera);
             ClearBackground(MARROM_DESERTO);
 
-            // Systems
             SystemPlotTown();
-            SystemPlotHumans();
-            SystemMovimentHumans();
+            SystemPlotPlayer();
+        EndMode2D();
 
-            // ShowMessageDialog("Bom dia", "Teste de tela!");
 
-            DrawVersion(W,H);
-        // EndMode2D();
+        DrawVersion(W,H);
+        SystemImGUICheck();
+        // ShowMessageDialog("Bom dia", "Teste de tela!");
+        
         EndDrawing();
     }
 

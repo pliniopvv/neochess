@@ -4,6 +4,7 @@
 #include "imgui.h"
 #include <string>
 #include <vector>
+#include "raymath.h"
 
 #include "types.hpp"
 
@@ -36,13 +37,11 @@ void SystemPlotTown() {
     }
 }
 
-
+const float SPEED = 25.0f;
 Player player(
     "Player",
-    Circle(Vector2(400,280), 20),
-    5
+    Circle(Vector2(400,280), 20)
 );
-const int SPEED = 5;
 Player* getPlayer() {
     return &player;
 }
@@ -52,32 +51,60 @@ void SystemPlotPlayer() {
 }
 void SystemMovimentPlayer() {
     Player& player = *getPlayer();
-    if (IsKeyDown(KEY_A)) player.sprite.pos.x -= 1 * SPEED;
-    if (IsKeyDown(KEY_D)) player.sprite.pos.x += 1 * SPEED;
-    if (IsKeyDown(KEY_W)) player.sprite.pos.y -= 1 * SPEED;
-    if (IsKeyDown(KEY_S)) player.sprite.pos.y += 1 * SPEED;
+    float dt = GetFrameTime();
+
+    Vector2 target = {0.0f, 0.0f};
+    if (IsKeyDown(KEY_A)) target.x -= 1;
+    if (IsKeyDown(KEY_D)) target.x += 1;
+    if (IsKeyDown(KEY_W)) target.y -= 1;
+    if (IsKeyDown(KEY_S)) target.y += 1;
+
+    if (Vector2Length(target) > 0.0f) target = Vector2Normalize(target);
+
+    target.x *= SPEED;
+    target.y *= SPEED;
+
+    const float smooth = 10.0f;
+    player.a.x = (target.x - player.vel.x) * smooth;
+    player.a.y = (target.y - player.vel.y) * smooth;
+
+    player.vel.x += player.a.x * dt;
+    player.vel.y += player.a.y * dt;
+
+    player.sprite.pos.x += player.vel.x * dt;
+    player.sprite.pos.y += player.vel.y * dt;
 }
 
 
-std::vector<Player> humans;
-void MakeHuman(std::string n, Circle c, int vel, Authority auth) {
-    humans.push_back(Player(n,c,vel, auth));
-}
-std::vector<Player>* getHumans() {
-    return &humans;
-}
-void SystemPlotHumans() {
-    std::vector<Player>* list = getHumans();
-    for (Player& human : *list) {
-        DrawCircleV(human.sprite.pos, human.sprite.r, RAYWHITE);
-    }
-}
-void SystemMovimentHumans() {
-    for (Player& player : *getHumans()) {
-        if (player.auth != Authority::MY) continue;
-        if (IsKeyDown(KEY_A)) player.sprite.pos.x -= 1 * SPEED;
-        if (IsKeyDown(KEY_D)) player.sprite.pos.x += 1 * SPEED;
-        if (IsKeyDown(KEY_W)) player.sprite.pos.y -= 1 * SPEED;
-        if (IsKeyDown(KEY_S)) player.sprite.pos.y += 1 * SPEED;
+// std::vector<Player> humans;
+// void MakeHuman(std::string n, Circle c, int vel, Authority auth) {
+//     humans.push_back(Player(n,c,vel, auth));
+// }
+// std::vector<Player>* getHumans() {
+//     return &humans;
+// }
+// void SystemPlotHumans() {
+//     std::vector<Player>* list = getHumans();
+//     for (Player& human : *list) {
+//         DrawCircleV(human.sprite.pos, human.sprite.r, RAYWHITE);
+//     }
+// }
+// void SystemMovimentHumans() {
+//     for (Player& player : *getHumans()) {
+//         if (player.auth != Authority::MY) continue;
+//         if (IsKeyDown(KEY_A)) player.sprite.pos.x -= 1 * SPEED;
+//         if (IsKeyDown(KEY_D)) player.sprite.pos.x += 1 * SPEED;
+//         if (IsKeyDown(KEY_W)) player.sprite.pos.y -= 1 * SPEED;
+//         if (IsKeyDown(KEY_S)) player.sprite.pos.y += 1 * SPEED;
+//     }
+// }
+
+void SystemImGUICheck() {
+    Player player = *getPlayer();
+    std::vector<Town> list = *getTowns();
+    for (auto& town : list) {
+        if (CheckCollisionPointCircle(player.sprite.pos, town.sprite.pos, town.sprite.r)) {
+            ShowMessageDialog("Cidade The Moon","Bom dia, jogador! Você está na cidade The Moon!");
+        }
     }
 }

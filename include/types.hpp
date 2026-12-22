@@ -26,6 +26,7 @@ struct Player {
     Circle sprite;
     Authority auth;
 
+    float SPEED = 25.0f;
     Vector2 vel;
     Vector2 a;
 

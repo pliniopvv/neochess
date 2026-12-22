@@ -61,8 +61,8 @@ void SystemMovimentPlayer() {
 
     if (Vector2Length(target) > 0.0f) target = Vector2Normalize(target);
 
-    target.x *= SPEED;
-    target.y *= SPEED;
+    target.x *= player.SPEED;
+    target.y *= player.SPEED;
 
     const float smooth = 10.0f;
     player.a.x = (target.x - player.vel.x) * smooth;

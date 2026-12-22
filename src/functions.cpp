@@ -37,7 +37,6 @@ void SystemPlotTown() {
     }
 }
 
-const float SPEED = 25.0f;
 Player player(
     "Player",
     Circle(Vector2(400,280), 20)

@@ -107,3 +107,31 @@ void SystemImGUICheck() {
         }
     }
 }
+
+
+
+
+
+
+
+void SystemAngularPlayerMoviment() {
+    Vector2 center(400, 280);
+    Vector2 mouse = GetMousePosition();
+    Vector2 vetdir(mouse.x - center.x, mouse.y - center.y);
+
+    float offset = 25.0f;
+    float length = 15.0f;
+    float thickness = 3.0f;
+
+    Vector2 norm = Vector2Normalize(vetdir);
+
+    Vector2 start = {
+        center.x + norm.x * offset,
+        center.y + norm.y * offset
+    };
+    Vector2 end = {
+        center.x + norm.x * (offset + length),
+        center.y + norm.y * (offset + length)
+    };
+    DrawLineEx(start, end, thickness, RAYWHITE);
+}

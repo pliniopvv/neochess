@@ -22,4 +22,6 @@ void SystemMovimentHumans();
 
 void SystemImGUICheck();
 
+void SystemAngularPlayerMoviment();
+
 #endif

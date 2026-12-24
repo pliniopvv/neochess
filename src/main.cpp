@@ -53,6 +53,7 @@ int main(int argc, char **argv) {
 
         DrawVersion(W,H);
         SystemImGUICheck();
+        SystemAngularPlayerMoviment();
         // ShowMessageDialog("Bom dia", "Teste de tela!");
         
         EndDrawing();

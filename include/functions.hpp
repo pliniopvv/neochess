@@ -22,6 +22,8 @@ void SystemMovimentHumans();
 
 void SystemImGUICheck();
 
+void InitSystemCursor();
+void SystemCursor();
 void SystemAngularPlayerMoviment();
 
 #endif

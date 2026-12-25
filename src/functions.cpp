@@ -113,6 +113,14 @@ void SystemImGUICheck() {
 
 
 
+void InitSystemCursor() {
+    ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
+}
+
+void SystemCursor() {
+    Vector2 cursor = GetMousePosition();
+    DrawCircleV(cursor, 2.0f, RED);
+}
 
 void SystemAngularPlayerMoviment() {
     Vector2 center(400, 280);

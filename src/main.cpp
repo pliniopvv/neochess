@@ -19,6 +19,8 @@ int main(int argc, char **argv) {
 
     InitWindow(W, H, "NeoChess 1.0");
     rlImGuiSetup(true);
+    InitSystemCursor(); // <<< precisa ficar abaixo de "rlImGuiSetup(true);" que reativa o cursor;
+    HideCursor();
     SetTargetFPS(60);
 
     Camera2D camera = { 0 };
@@ -54,6 +56,7 @@ int main(int argc, char **argv) {
         DrawVersion(W,H);
         SystemImGUICheck();
         SystemAngularPlayerMoviment();
+        SystemCursor();
         // ShowMessageDialog("Bom dia", "Teste de tela!");
         
         EndDrawing();

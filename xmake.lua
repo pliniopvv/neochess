@@ -1,3 +1,5 @@
+add_rules("mode.debug", "mode.release")
+
 add_requires("raylib")
 add_requires("imgui", {configs = {docking = true}})
 
